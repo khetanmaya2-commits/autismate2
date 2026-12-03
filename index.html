@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4BA3AB">
+  <meta name="description" content="AUTISMATE – Making Everyday Life More Accessible for Autistic People. AI-powered communication, feelings support, routines, calm space, and caregiver dashboard.">
+  <title>AUTISMATE – Making Everyday Life More Accessible</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="onboarding-active">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="sensory-dim-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header (hidden during onboarding & Quiet Time) -->
+  <header id="app-header" class="app-header is-hidden" role="banner">
+    <div class="header-left">
+      <button type="button" id="btn-back" class="btn-back" aria-label="Go back to previous screen">
+        <span aria-hidden="true">←</span> Back
+      </button>
+      <button type="button" id="btn-home-brand" class="brand-chip" aria-label="Go to Home Dashboard">
+        <img src="./assets/images/autismate-logo.jpg" alt="AUTISMATE logo">
+        <span class="brand-chip-title">AUTISMATE</span>
+      </button>
+      <span id="header-mode-badge" class="mode-badge">Profile</span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="btn-header-sound" class="icon-btn" aria-pressed="true" title="Toggle app audio">
+        <span aria-hidden="true">🔊</span> <span class="btn-text">Audio On</span>
+      </button>
+      <button type="button" id="btn-header-calm" class="icon-btn" title="Open Calm Space">
+        <span aria-hidden="true">🌿</span> <span class="btn-text">Calm Space</span>
+      </button>
+      <button type="button" id="btn-switch-profile" class="icon-btn" title="Switch User or Age Profile">
+        <span aria-hidden="true">🔄</span> <span class="btn-text">Switch User</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" role="main">
+
+    <!-- ================================================================
+         SCREEN 1: SPLASH SCREEN
+         ================================================================ -->
+    <section id="screen-splash" class="screen active" aria-labelledby="splash-heading">
+      <div class="onboarding-wrap">
+        <div class="splash-card">
+          <img src="./assets/images/autismate-logo.jpg" alt="AUTISMATE logo" class="splash-logo">
+          <h1 id="splash-heading" class="sr-only">AUTISMATE</h1>
+          <p class="splash-tagline">Making Everyday Life More Accessible for Autistic People.</p>
+
+          <div class="splash-illustration" aria-hidden="true">
+            <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="16" y="20" width="328" height="150" rx="28" fill="#EEF7FB"/>
+              <circle cx="95" cy="95" r="46" fill="#D9F2E6"/>
+              <circle cx="265" cy="92" r="44" fill="#FCE7EC"/>
+              <circle cx="180" cy="86" r="52" fill="#ECE7FA"/>
+              <path d="M138 118C149 102 164 95 180 95C196 95 211 102 222 118" stroke="#4BA3AB" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="152" cy="74" r="14" fill="#7AC1C7"/>
+              <circle cx="208" cy="74" r="14" fill="#F7A97C"/>
+              <path d="M84 95C84 85 95 85 95 95C95 105 106 105 106 95" stroke="#2D8A94" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="265" cy="84" r="12" fill="#F7A97C"/>
+              <path d="M248 112C254 102 276 102 282 112" stroke="#C86D8A" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="splash-actions">
+            <button type="button" id="btn-get-started" class="btn btn-primary btn-lg">
+              Get Started <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="btn-resume-saved" class="btn btn-outline is-hidden" style="display:none;">
+              Continue Saved Profile
+            </button>
+            <button type="button" id="btn-install-pwa" class="btn btn-secondary btn-sm" style="display:none;">
+              📲 Install App
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: WHO IS USING THIS APPLICATION?
+         ================================================================ -->
+    <section id="screen-role-select" class="screen" aria-labelledby="role-heading">
+      <div class="onboarding-wrap">
+        <img src="./assets/images/autismate-logo.jpg" alt="AUTISMATE" style="width:150px;margin:0 auto 12px;border-radius:12px;">
+        <h1 id="role-heading">Who is using AUTISMATE today?</h1>
+        <p style="color:var(--text-secondary);max-width:620px;margin:0 auto;">
+          Choose your role so we can open the right experience and tools for you.
+        </p>
+
+        <div class="choice-grid-2">
+          <button type="button" class="selection-card" data-role="individual">
+            <div class="card-illus" aria-hidden="true">
+              <svg viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="55" r="50" fill="#E4F1FA"/>
+                <circle cx="70" cy="40" r="18" fill="#4BA3AB"/>
+                <path d="M40 92C45 72 95 72 100 92" fill="#7AC1C7"/>
+                <circle cx="46" cy="36" r="7" fill="#F7A97C"/>
+                <circle cx="98" cy="32" r="6" fill="#9C89D9"/>
+              </svg>
+            </div>
+            <h3>I am an Autistic Individual</h3>
+            <p>Explore tools that help you express yourself, organize your day and feel comfortable.</p>
+          </button>
+
+          <button type="button" class="selection-card" data-role="caregiver">
+            <div class="card-illus" aria-hidden="true">
+              <svg viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="55" r="50" fill="#FDECE1"/>
+                <circle cx="56" cy="42" r="15" fill="#132247"/>
+                <circle cx="90" cy="50" r="12" fill="#F7A97C"/>
+                <path d="M32 92C36 74 74 74 78 92" fill="#4BA3AB"/>
+                <path d="M74 92C77 78 103 78 106 92" fill="#F7A97C"/>
+              </svg>
+            </div>
+            <h3>I am a Parent or Caregiver</h3>
+            <p>Support your loved one with personalized tools, progress updates and AI-powered guidance.</p>
+          </button>
+        </div>
+
+        <div style="margin-top:22px;">
+          <button type="button" class="btn btn-outline btn-sm" data-nav="screen-splash">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 3: AUTISTIC INDIVIDUAL ONBOARDING (AGE GROUP)
+         ================================================================ -->
+    <section id="screen-age-select" class="screen" aria-labelledby="age-heading">
+      <div class="onboarding-wrap">
+        <h1 id="age-heading">Select Your Age Group</h1>
+        <p style="color:var(--text-secondary);max-width:620px;margin:0 auto;">
+          We tailor colors, illustrations, and words to feel comfortable for you.
+        </p>
+
+        <div class="choice-grid-3">
+          <button type="button" class="selection-card age-card-child" data-age="child">
+            <div class="card-illus" aria-hidden="true">
+              <svg viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="65" cy="55" r="46" fill="#FFF3C4"/>
+                <circle cx="65" cy="43" r="17" fill="#FF9F7A"/>
+                <path d="M38 90C43 72 87 72 92 90" fill="#3DA5B0"/>
+                <circle cx="59" cy="40" r="2.5" fill="#132247"/>
+                <circle cx="71" cy="40" r="2.5" fill="#132247"/>
+                <path d="M59 48C62 52 68 52 71 48" stroke="#132247" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="28" cy="30" r="8" fill="#7AC1C7"/>
+                <circle cx="104" cy="28" r="6" fill="#F48FB1"/>
+              </svg>
+            </div>
+            <h3>Child</h3>
+            <p>Soft pastel colors, big picture buttons, simple words, and gentle voice help.</p>
+          </button>
+
+          <button type="button" class="selection-card age-card-teen" data-age="teen">
+            <div class="card-illus" aria-hidden="true">
+              <svg viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="65" cy="55" r="46" fill="#E6E0F8"/>
+                <circle cx="65" cy="41" r="16" fill="#5B8FB9"/>
+                <path d="M36 90C42 70 88 70 94 90" fill="#9C89D9"/>
+                <rect x="44" y="25" width="42" height="10" rx="5" fill="#4878A0"/>
+                <circle cx="100" cy="34" r="7" fill="#7AC1C7"/>
+              </svg>
+            </div>
+            <h3>Teenager</h3>
+            <p>Modern pastel design, clean mood &amp; planner tools, and customizable themes.</p>
+          </button>
+
+          <button type="button" class="selection-card age-card-adult" data-age="adult">
+            <div class="card-illus" aria-hidden="true">
+              <svg viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="14" width="94" height="82" rx="22" fill="#E6F0F1"/>
+                <circle cx="65" cy="42" r="15" stroke="#2D7A82" stroke-width="4" fill="#FFFFFF"/>
+                <path d="M40 84C44 68 86 68 90 84" stroke="#2D7A82" stroke-width="4" stroke-linecap="round" fill="#D5E7E9"/>
+              </svg>
+            </div>
+            <h3>Adult</h3>
+            <p>Calm, minimal, neutral interface for communication, schedule, sensory support &amp; goals.</p>
+          </button>
+        </div>
+
+        <div style="margin-top:22px;">
+          <button type="button" class="btn btn-outline btn-sm" data-nav="screen-role-select">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 11: PARENT AND CAREGIVER ONBOARDING
+         ================================================================ -->
+    <section id="screen-caregiver-onboarding" class="screen" aria-labelledby="cg-onboard-heading">
+      <div class="onboarding-wrap">
+        <h1 id="cg-onboard-heading">Who are you supporting?</h1>
+        <p style="color:var(--text-secondary);max-width:600px;margin:0 auto;">
+          Select who you care for so your Support Dashboard adapts with relevant guidance and tools.
+        </p>
+
+        <div class="choice-grid-4">
+          <button type="button" class="selection-card" data-supporting="My Child">
+            <span style="font-size:2.4rem;" aria-hidden="true">🧒</span>
+            <h3>My Child</h3>
+            <p>Playful visual routines, simple communication support, and gentle emotional check-ins.</p>
+          </button>
+          <button type="button" class="selection-card" data-supporting="My Teenager">
+            <span style="font-size:2.4rem;" aria-hidden="true">🧑</span>
+            <h3>My Teenager</h3>
+            <p>Independence-building planners, sensory focus tools, and respectful check-ins.</p>
+          </button>
+          <button type="button" class="selection-card" data-supporting="An Adult">
+            <span style="font-size:2.4rem;" aria-hidden="true">🧑‍💼</span>
+            <h3>An Adult</h3>
+            <p>Privacy-respecting collaboration, schedule support, and personal sensory preferences.</p>
+          </button>
+          <button type="button" class="selection-card" data-supporting="Someone I Care For">
+            <span style="font-size:2.4rem;" aria-hidden="true">🤝</span>
+            <h3>Someone I Care For</h3>
+            <p>Flexible caregiving tools, shared updates, and AI-guided everyday support ideas.</p>
+          </button>
+        </div>
+
+        <div style="margin-top:22px;">
+          <button type="button" class="btn btn-outline btn-sm" data-nav="screen-role-select">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 4: AUTISTIC INDIVIDUAL DASHBOARD (Dynamic Child/Teen/Adult)
+         ================================================================ -->
+    <section id="screen-dashboard" class="screen" aria-labelledby="dash-heading">
+      <div id="individual-dashboard-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 5: EASY COMMUNICATION MODULE
+         ================================================================ -->
+    <section id="screen-communication" class="screen" aria-labelledby="comm-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="comm-heading">Easy Communication</h1>
+          <p id="comm-subtitle">Tap any card to display and speak your message.</p>
+        </div>
+        <button type="button" id="btn-open-custom-card" class="btn btn-primary">+ Create Custom Card</button>
+      </div>
+      <div id="communication-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 6: MY FEELINGS – EXPRESS YOURSELF (AI Emotional Support)
+         ================================================================ -->
+    <section id="screen-feelings" class="screen" aria-labelledby="feelings-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="feelings-heading">MY FEELINGS – EXPRESS YOURSELF</h1>
+          <p>Choose how you feel right now. You are never forced to explain.</p>
+        </div>
+      </div>
+      <div id="feelings-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 7: SMART DAILY ROUTINE
+         ================================================================ -->
+    <section id="screen-routine" class="screen" aria-labelledby="routine-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="routine-heading">Smart Daily Routine</h1>
+          <p id="routine-subtitle">Your visual schedule for today.</p>
+        </div>
+        <button type="button" id="btn-add-routine" class="btn btn-primary">+ Add Activity</button>
+      </div>
+      <div id="routine-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 8: CALM SPACE HUB (6 Separate Options)
+         ================================================================ -->
+    <section id="screen-calm-space" class="screen" aria-labelledby="calm-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="calm-heading">Welcome to Your Calm Space</h1>
+          <p>Take a little break. You are safe. Take your time.</p>
+        </div>
+      </div>
+      <div id="calm-hub-root"></div>
+    </section>
+
+    <!-- SCREEN 8A: CALMING SOUNDS -->
+    <section id="screen-calm-sounds" class="screen" aria-labelledby="sounds-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="sounds-heading">Calming Sounds</h1>
+          <p>Choose a gentle soundscape. Adjust volume or set a timer anytime.</p>
+        </div>
+      </div>
+      <div id="calm-sounds-root"></div>
+    </section>
+
+    <!-- SCREEN 8B: COLOUR THERAPY -->
+    <section id="screen-calm-colours" class="screen" aria-labelledby="colours-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="colours-heading">Colour Therapy</h1>
+          <p>Choose colours that feel comfortable to your eyes.</p>
+        </div>
+      </div>
+      <div id="calm-colours-root"></div>
+    </section>
+
+    <!-- SCREEN 8C: BREATHING EXERCISES -->
+    <section id="screen-calm-breathing" class="screen" aria-labelledby="breathing-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="breathing-heading">Let's Breathe Together</h1>
+          <p>Follow the slow rhythm at your own pace, or switch to text and voice cues.</p>
+        </div>
+      </div>
+      <div id="calm-breathing-root"></div>
+    </section>
+
+    <!-- SCREEN 8D: NATURE BREAK -->
+    <section id="screen-calm-nature" class="screen" aria-labelledby="nature-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="nature-heading">Nature Break</h1>
+          <p>Pick a peaceful nature scene to rest and look at for a while.</p>
+        </div>
+      </div>
+      <div id="calm-nature-root"></div>
+    </section>
+
+    <!-- SCREEN 8E: QUIET TIME -->
+    <section id="screen-calm-quiet" class="screen" aria-labelledby="quiet-heading">
+      <h1 id="quiet-heading" class="sr-only">Quiet Time</h1>
+      <div id="calm-quiet-root"></div>
+    </section>
+
+    <!-- SCREEN 8F: SENSORY PREFERENCES -->
+    <section id="screen-calm-preferences" class="screen" aria-labelledby="prefs-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="prefs-heading">Sensory Preferences</h1>
+          <p>Customize brightness comfort, text size, motion, and audio settings.</p>
+        </div>
+      </div>
+      <div id="calm-preferences-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 9: SOCIAL STORIES
+         ================================================================ -->
+    <section id="screen-stories" class="screen" aria-labelledby="stories-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="stories-heading">Learn Everyday Situations, One Story at a Time.</h1>
+          <p id="stories-subtitle">Step-by-step visual guides tailored to your age group.</p>
+        </div>
+      </div>
+      <div id="stories-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 9B: PERSONAL GOALS (Dedicated for Adult + accessible to Teen/Child)
+         ================================================================ -->
+    <section id="screen-goals" class="screen" aria-labelledby="goals-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="goals-heading">Personal Goals</h1>
+          <p>Track everyday personal goals at your own comfortable pace.</p>
+        </div>
+      </div>
+      <div id="goals-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 10: MY SUPPORT
+         ================================================================ -->
+    <section id="screen-support" class="screen" aria-labelledby="support-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="support-heading">My Support</h1>
+          <p id="support-subtitle">Reach out to someone you trust with a prepared message.</p>
+        </div>
+      </div>
+      <div id="support-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 12: CAREGIVER DASHBOARD (Separate Interface)
+         ================================================================ -->
+    <section id="screen-caregiver-dashboard" class="screen" aria-labelledby="cg-dash-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h1 id="cg-dash-heading">Welcome to Your Support Dashboard</h1>
+          <p id="cg-dash-subtitle">Supporting your loved one with calm, consent-based visibility.</p>
+        </div>
+      </div>
+      <div id="caregiver-dashboard-root"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom App Navigation -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav is-hidden" aria-label="Mobile quick navigation"></nav>
+
+  <!-- Reusable Accessible Modal -->
+  <div id="app-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h2 id="modal-title" style="margin-top:0;">Dialog</h2>
+      <div id="modal-body"></div>
+      <div id="modal-footer" style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;"></div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification Region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (Modular Vanilla JS) -->
+  <script src="./assets/stories/stories-data.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/audio.js" defer></script>
+  <script src="./js/navigation.js" defer></script>
+  <script src="./js/ai-assistant.js" defer></script>
+  <script src="./js/communication.js" defer></script>
+  <script src="./js/feelings.js" defer></script>
+  <script src="./js/routine.js" defer></script>
+  <script src="./js/calm-space.js" defer></script>
+  <script src="./js/stories.js" defer></script>
+  <script src="./js/support.js" defer></script>
+  <script src="./js/caregiver.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

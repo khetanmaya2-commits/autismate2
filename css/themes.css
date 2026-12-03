@@ -1,0 +1,290 @@
+/* ==========================================================================
+   AUTISMATE – Themes, Age-Group Modes & Sensory Accessibility Variables
+   ========================================================================== */
+
+:root {
+  /* Core Brand Tokens (derived from Autismate logo & design palette) */
+  --brand-navy: #132247;
+  --brand-teal: #4BA3AB;
+  --brand-teal-light: #7AC1C7;
+  --brand-teal-dark: #2C7A82;
+  --brand-peach: #F7A97C;
+  --brand-purple: #8B7CC8;
+
+  /* Default Surface & UI Tokens */
+  --bg-page: #FAF9F6;
+  --bg-subtle: #F1F6FA;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F4F9FB;
+  --bg-nav: rgba(255, 255, 255, 0.94);
+
+  --text-primary: #132247;
+  --text-secondary: #43536B;
+  --text-muted: #6A7B92;
+  --text-on-accent: #FFFFFF;
+
+  --accent-primary: #4BA3AB;
+  --accent-primary-hover: #3B8C94;
+  --accent-secondary: #F7A97C;
+  --accent-soft: #E3F3F5;
+
+  --border-color: #DDE7EE;
+  --shadow-sm: 0 4px 12px rgba(19, 34, 71, 0.05);
+  --shadow-md: 0 10px 26px rgba(19, 34, 71, 0.08);
+  --shadow-lg: 0 18px 40px rgba(19, 34, 71, 0.11);
+
+  /* Pastel Card Accents */
+  --pastel-blue: #E4F1FA;
+  --pastel-green: #E1F5EA;
+  --pastel-lavender: #ECE7FA;
+  --pastel-pink: #FCE7EC;
+  --pastel-yellow: #FFF5D6;
+  --pastel-peach: #FDECE1;
+
+  /* Typography & Sizing */
+  --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 16px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+  --transition-speed: 0.25s;
+
+  /* Sensory Overlay Dimming (0 = normal, up to 0.28 for softer screen brightness) */
+  --brightness-overlay: 0;
+}
+
+/* ==========================================================================
+   Age Group Interface Variants (Child, Teenager, Adult) + Caregiver Mode
+   ========================================================================== */
+
+/* A. CHILD INTERFACE: Bright soft pastels, large bubbly cards, extra-friendly */
+body.mode-child {
+  --bg-page: #F5FBFF;
+  --bg-subtle: #EDF7FD;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #FFF9EE;
+  --accent-primary: #3DA5B0;
+  --accent-primary-hover: #2E8B95;
+  --accent-secondary: #FF9F7A;
+  --accent-soft: #DDF4F6;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --border-color: #D4EAF6;
+}
+
+/* B. TEENAGER INTERFACE: Modern pastel palette, clean cards, customizable feel */
+body.mode-teen {
+  --bg-page: #F7F6FC;
+  --bg-subtle: #EFEDF9;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F2F9F9;
+  --accent-primary: #5B8FB9;
+  --accent-primary-hover: #4878A0;
+  --accent-secondary: #9C89D9;
+  --accent-soft: #E9E6FA;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --border-color: #E2DFF2;
+}
+
+/* C. ADULT INTERFACE: Professional, calm, neutral backgrounds, crisp typography */
+body.mode-adult {
+  --bg-page: #F6F7F8;
+  --bg-subtle: #ECEFF2;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F9FAFB;
+  --accent-primary: #2D7A82;
+  --accent-primary-hover: #236168;
+  --accent-secondary: #5C768D;
+  --accent-soft: #E6F0F1;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --border-color: #DCE2E8;
+  --shadow-sm: 0 2px 8px rgba(19, 34, 71, 0.04);
+  --shadow-md: 0 6px 18px rgba(19, 34, 71, 0.06);
+}
+
+/* D. CAREGIVER INTERFACE: Structured, informative, clean clinical-warm neutral */
+body.mode-caregiver {
+  --bg-page: #F4F7FA;
+  --bg-subtle: #EAF0F6;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F7FAFC;
+  --accent-primary: #2B7A88;
+  --accent-primary-hover: #20616D;
+  --accent-secondary: #E38B5B;
+  --accent-soft: #E2F1F4;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --border-color: #D9E2EC;
+}
+
+/* ==========================================================================
+   Colour Therapy Themes (Overrides surface & accent colors dynamically)
+   ========================================================================== */
+
+body[data-color-theme="soft-blue"] {
+  --bg-page: #EEF6FC;
+  --bg-subtle: #E1EFF9;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F3F9FE;
+  --accent-primary: #3F8EBF;
+  --accent-primary-hover: #3175A1;
+  --accent-soft: #DCEEF9;
+  --border-color: #CDE2F2;
+}
+
+body[data-color-theme="light-green"] {
+  --bg-page: #EEF8F2;
+  --bg-subtle: #E1F2E8;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F3FBF6;
+  --accent-primary: #3D9970;
+  --accent-primary-hover: #2F7D5B;
+  --accent-soft: #DCF2E6;
+  --border-color: #CBE7D7;
+}
+
+body[data-color-theme="lavender"] {
+  --bg-page: #F4F1FC;
+  --bg-subtle: #EAE4F8;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F8F6FE;
+  --accent-primary: #7B68B8;
+  --accent-primary-hover: #64529E;
+  --accent-soft: #EAE4FA;
+  --border-color: #DBD3F2;
+}
+
+body[data-color-theme="pastel-pink"] {
+  --bg-page: #FDF2F5;
+  --bg-subtle: #FAE6EC;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #FEF7F9;
+  --accent-primary: #C86D8A;
+  --accent-primary-hover: #AD5773;
+  --accent-soft: #FBE4EC;
+  --border-color: #F2D2DC;
+}
+
+body[data-color-theme="warm-cream"] {
+  --bg-page: #FBF7EE;
+  --bg-subtle: #F5EEDF;
+  --bg-card: #FFFDF8;
+  --bg-card-alt: #FAF3E4;
+  --accent-primary: #B07D4F;
+  --accent-primary-hover: #94653B;
+  --accent-soft: #F4E7D5;
+  --border-color: #EAE0CC;
+}
+
+body[data-color-theme="soft-yellow"] {
+  --bg-page: #FDFBE9;
+  --bg-subtle: #F9F4D4;
+  --bg-card: #FFFFFB;
+  --bg-card-alt: #FCF9E2;
+  --accent-primary: #B5922E;
+  --accent-primary-hover: #977820;
+  --accent-soft: #F9F1C7;
+  --border-color: #ECE3B8;
+}
+
+body[data-color-theme="dark-mode"] {
+  --bg-page: #131B26;
+  --bg-subtle: #1B2534;
+  --bg-card: #1F2B3D;
+  --bg-card-alt: #253348;
+  --bg-nav: rgba(25, 36, 51, 0.96);
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-primary: #6BC4CC;
+  --accent-primary-hover: #86D3DA;
+  --accent-soft: #233C4A;
+  --border-color: #32445C;
+  --pastel-blue: #1E3247;
+  --pastel-green: #1B3830;
+  --pastel-lavender: #2C2747;
+  --pastel-pink: #3D2532;
+  --pastel-yellow: #38331F;
+  --pastel-peach: #3E2B22;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   Accessibility & Sensory Preferences Modifiers
+   ========================================================================== */
+
+body.text-size-small {
+  --font-size-base: 14px;
+}
+body.text-size-normal {
+  --font-size-base: 16px;
+}
+body.text-size-large {
+  --font-size-base: 18px;
+}
+body.text-size-xlarge {
+  --font-size-base: 21px;
+}
+
+/* High Contrast Mode */
+body.high-contrast {
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F2F2F2;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F5F5F5;
+  --text-primary: #000000;
+  --text-secondary: #111111;
+  --text-muted: #222222;
+  --accent-primary: #005A66;
+  --accent-primary-hover: #003F47;
+  --border-color: #000000;
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+body[data-color-theme="dark-mode"].high-contrast {
+  --bg-page: #000000;
+  --bg-subtle: #111111;
+  --bg-card: #0D0D0D;
+  --bg-card-alt: #171717;
+  --text-primary: #FFFFFF;
+  --text-secondary: #F5F5F5;
+  --text-muted: #E0E0E0;
+  --accent-primary: #5EEAD4;
+  --border-color: #FFFFFF;
+}
+
+/* Reduced Visual Stimulation */
+body.low-stimulation {
+  --shadow-sm: none;
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.05);
+  --pastel-blue: var(--bg-card-alt);
+  --pastel-green: var(--bg-card-alt);
+  --pastel-lavender: var(--bg-card-alt);
+  --pastel-pink: var(--bg-card-alt);
+  --pastel-yellow: var(--bg-card-alt);
+  --pastel-peach: var(--bg-card-alt);
+}
+
+/* Reduced Motion */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
